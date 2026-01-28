@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roti Khas Boyolali</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f7efe9;
+        --card: #ffffff;
+        --text: #2d2d2d;
+        --muted: #6b6b6b;
+        --brand: #d86d2a;
+        --brand-dark: #b9581e;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.06);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: radial-gradient(circle at top, #fff, var(--bg));
+        color: var(--text);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: min(1120px, 92%);
+        margin: 0 auto;
+      }
+
+      /* ====== Layout Shell ====== */
+      .page {
+        padding: 26px 0 50px;
+      }
+
+      .shell {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      /* ====== Navbar ====== */
+      header {
+        padding: 14px 24px;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55));
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #ffeadc, #fff);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      .brand .logo span {
+        font-size: 26px;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 22px;
+        margin: 0;
+        padding: 0;
+        font-weight: 500;
+      }
+
+      nav a {
+        color: #2d2d2d;
+        opacity: 0.9;
+        padding: 8px 10px;
+        border-radius: 10px;
+        transition: 0.2s ease;
+      }
+
+      nav a:hover {
+        background: rgba(216, 109, 42, 0.12);
+        color: var(--brand-dark);
+      }
+
+      nav a.active {
+        color: var(--brand-dark);
+        position: relative;
+      }
+
+      nav a.active::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 4px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--brand);
+      }
+
+      /* ====== Hero ====== */
+      .hero {
+        padding: 26px 24px 10px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1.4fr;
+        gap: 22px;
+        align-items: center;
+      }
+
+      .hero-text h2 {
+        font-size: 42px;
+        line-height: 1.15;
+        margin: 0 0 14px;
+        font-weight: 800;
+        letter-spacing: -0.4px;
+      }
+
+      .hero-text p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, var(--brand), var(--brand-dark));
+        color: #fff;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 12px 20px rgba(216, 109, 42, 0.25);
+        transition: transform 0.12s ease, filter 0.12s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.02);
+      }
+
+      /* Slider */
+      .slider {
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: #fff;
+        min-height: 290px;
+      }
+
+      .slides {
+        display: flex;
+        width: 300%;
+        transition: transform 0.6s ease;
+      }
+
+      .slide {
+        width: 100%;
+        flex: 0 0 100%;
+        height: 310px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.03);
+      }
+
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 0 0;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.18);
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .dot.active {
+        background: var(--brand);
+        transform: scale(1.1);
+      }
+
+      /* ====== Section Titles ====== */
+      .section {
+        padding: 18px 24px 26px;
+      }
+
+      .section h3 {
+        margin: 0 0 12px;
+        font-size: 20px;
+        font-weight: 800;
+      }
+
+      /* ====== Product Cards ====== */
+      .products {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 16px;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 12px 8px;
+        font-weight: 800;
+      }
+
+      .badge {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: #fff;
+        background: #d34b4b;
+      }
+
+      .badge.ready {
+        background: #d86d2a;
+      }
+
+      .card-media {
+        position: relative;
+        height: 130px;
+        overflow: hidden;
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .soldout-stamp {
+        position: absolute;
+        right: 12px;
+        bottom: 10px;
+        transform: rotate(-8deg);
+        background: #d34b4b;
+        color: #fff;
+        font-weight: 800;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .card-body {
+        padding: 10px 12px 14px;
+      }
+
+      .price {
+        font-weight: 900;
+        color: var(--brand-dark);
+        margin-bottom: 6px;
+      }
+
+      .desc {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .center {
+        text-align: center;
+        padding-top: 18px;
+      }
+
+      /* ====== Bottom Info ====== */
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 10px;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.06);
+      }
+
+      .panel h4 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .panel p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .mini {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 13px;
+        color: #4d4d4d;
+        margin: 8px 0;
+      }
+
+      .icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: rgba(216, 109, 42, 0.12);
+        color: var(--brand-dark);
+        font-weight: 900;
+        flex: 0 0 auto;
+      }
+
+      .map {
+        margin-top: 12px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        height: 150px;
+        background: linear-gradient(145deg, #ffe8d9, #fff);
+        display: grid;
+        place-items: center;
+        color: #6a6a6a;
+        font-weight: 700;
+      }
+
+      .socials {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .social {
+        flex: 1;
+        border-radius: 14px;
+        padding: 10px 12px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: rgba(255, 255, 255, 0.7);
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-weight: 800;
+        justify-content: center;
+      }
+
+      /* ====== Responsive ====== */
+      @media (max-width: 980px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-text h2 {
+          font-size: 34px;
+        }
+        .products {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .slide {
+          height: 260px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        nav ul {
+          gap: 10px;
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+        .products {
+          grid-template-columns: 1fr;
+        }
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="container">
+        <div class="shell">
+          <!-- NAVBAR -->
+          <header>
+            <div class="nav">
+              <div class="brand">
+                <div class="logo"><span>🥐</span></div>
+                <h1>Roti X PPLG 4</h1>
+              </div>
+
+              <nav>
+                <ul>
+                  <li><a class="active" href="#beranda">Beranda</a></li>
+                  <li><a href="#menu">Menu Roti</a></li>
+                  <li><a href="#tentang">Tentang Kami</a></li>
+                  <li><a href="#kontak">Kontak</a></li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+
+          <!-- HERO -->
+          <section class="hero" id="beranda">
+            <div class="hero-grid">
+              <div class="hero-text">
+                <h2>Nikmati Roti yang enak dan lezat<br />Setiap Hari!</h2>
+                <p>Roti Croissant, Danish, Puff Pastry & Aneka Roti Lainnya</p>
+                <a class="btn" href="#menu">Lihat Menu</a>
+              </div>
+
+              <div>
+                <div class="slider" aria-label="Slider Produk">
+                  <div class="slides" id="slides">
+                    <!-- Pakai gambar online agar langsung jalan -->
+                    <div class="slide">
+                      <img
+                        src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?q=80&w=1400&auto=format&fit=crop"
+                        alt="Roti 1"
+                      />
+                    </div>
+                    <div class="slide">
+                      <img
+                        src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?q=80&w=1400&auto=format&fit=crop"
+                        alt="Roti 2"
+                      />
+                    </div>
+                    <div class="slide">
+                      <img
+                        src="https://images.unsplash.com/photo-1523294587484-bae6cc870010?q=80&w=1400&auto=format&fit=crop"
+                        alt="Roti 3"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dots" id="dots">
+                  <div class="dot active" data-index="0"></div>
+                  <div class="dot" data-index="1"></div>
+                  <div class="dot" data-index="2"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MENU FAVORIT -->
+          <section class="section" id="menu">
+            <h3>Menu Favorit Kami</h3>
+
+            <div class="products">
+              <!-- Card 1 -->
+              <article class="card">
+                <div class="card-head">
+                  <div>Croissant</div>
+                  <div class="badge">Sold Out</div>
+                </div>
+                <div class="card-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=1200&auto=format&fit=crop"
+                    alt="Croissant"
+                  />
+                </div>
+                <div class="card-body">
+                  <div class="price">Rp 12.000</div>
+                  <p class="desc">Roti croissant yang renyah dan buttery.</p>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="card">
+                <div class="card-head">
+                  <div>Pain au Chocolat</div>
+                  <div class="badge">Sold Out</div>
+                </div>
+                <div class="card-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=1200&auto=format&fit=crop"
+                    alt="Pain au Chocolat"
+                  />
+                  <div class="soldout-stamp">Sold Out</div>
+                </div>
+                <div class="card-body">
+                  <div class="price">Rp 15.000</div>
+                  <p class="desc">Roti tawar+lat leleh yang nikmat.</p>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="card">
+                <div class="card-head">
+                  <div>Danish Strawberry</div>
+                  <div class="badge">Sold Out</div>
+                </div>
+                <div class="card-media">
+                  <img
+                    src="img/Strawberry-Cream-Cheese-Danish-blog-2-500x500.jpg"
+                    alt="Danish Strawberry"
+                  />
+                </div>
+                <div class="card-body">
+                  <div class="price">Rp 16.000</div>
+                  <p class="desc">Pastry dengan selai stroberi segar.</p>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="card">
+                <div class="card-head">
+                  <div>Roti Tawar</div>
+                  <div class="badge ready">Ready Stock</div>
+                </div>
+                <div class="card-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=1200&auto=format&fit=crop"
+                    alt="Roti Tawar"
+                  />
+                </div>
+                <div class="card-body">
+                  <div class="price">Rp 10.000</div>
+                  <p class="desc">Roti tawar lembut untuk segala selai.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="center">
+              <button class="btn" id="lihatSemua">Lihat Semua Produk</button>
+            </div>
+          </section>
+
+          <!-- BOTTOM INFO -->
+          <section class="section" id="tentang">
+            <div class="info-grid">
+              <div class="panel">
+                <h4>Tentang Kami<br /><span style="color: var(--brand-dark)">Roti Khas Boyolali</span></h4>
+                <p>Kami menyajikan roti fresh setiap hari dengan bahan berkualitas.</p>
+
+                <div class="map" aria-label="Peta Lokasi Toko Roti Khas Boyolali">
+                  <h2>Peta Lokasi Toko</h2>
+                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4991.525704225707!2d106.77671685865887!3d-6.797028858914988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68332c4dc6af35%3A0x3a941574b689f872!2sSMKS%20Informatika%20CBI%20CICURUG!5e0!3m2!1sid!2sid!4v1769600398090!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    height="450"
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
+                </div>
+              </div>
+
+             
+
+              <div class="panel" id="kontak">
+                <h4>Hubungi Kami</h4>
+
+                <div class="mini">
+                  <div class="icon">🟢</div>
+                  <div><b>WhatsApp:</b> 0812-3456-7890</div>
+                </div>
+
+                <div class="mini">
+                  <div class="icon">✉️</div>
+                  <div><b>Email:</b> info@rotikhasboyolali.com</div>
+                </div>
+
+                <div class="socials">
+                  <a class="social" href="#" onclick="alert('Link Instagram belum diisi')">📷 Instagram</a>
+                  <a class="social" href="#" onclick="alert('Link Facebook belum diisi')">📘 Facebook</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ===== Slider Logic =====
+      const slides = document.getElementById("slides");
+      const dots = document.querySelectorAll(".dot");
+      let index = 0;
+      let timer;
+
+      function goToSlide(i) {
+        index = i;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d) => d.classList.remove("active"));
+        dots[index].classList.add("active");
+      }
+
+      function nextSlide() {
+        index = (index + 1) % dots.length;
+        goToSlide(index);
+      }
+
+      function startAuto() {
+        timer = setInterval(nextSlide, 3500);
+      }
+
+      function stopAuto() {
+        clearInterval(timer);
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          stopAuto();
+          goToSlide(parseInt(dot.dataset.index));
+          startAuto();
+        });
+      });
+
+      startAuto();
+
+      // ===== Button Action =====
+      document.getElementById("lihatSemua").addEventListener("click", () => {
+        alert("Menampilkan semua produk.");
+      });
+
+      // Smooth scroll (nice touch)
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          const el = document.querySelector(id);
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    </script>
+  </body>
+</html>
